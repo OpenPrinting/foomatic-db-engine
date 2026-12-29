@@ -5620,6 +5620,14 @@ ${foomaticstr}*ParamCustomPageSize Width: 1 points 36 $maxpagewidth
 		     ("\n*FoomaticRIPOption %s: %s %s %s %s\n",
 		      $name, $type, $optstyle, $spot, $order),
 		     $stringextralines1, $foomaticstrs);
+
+		# The resolution is also of interest for users of the PPD
+		# file if there is nothing to choose
+		if (($name eq "Resolution") && (!$arg->{'hidden'})) {
+		    push(@optionblob, sprintf
+			 ("*Default%s: %s\n",
+			  $name, $arg->{'vals'}[0]{'value'}));
+		}
 	    }
 	} elsif ($type eq 'bool') {
 	    my $name = $arg->{'name'};
