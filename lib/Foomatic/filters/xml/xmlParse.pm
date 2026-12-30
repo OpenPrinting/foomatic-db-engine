@@ -135,11 +135,12 @@ sub setMargins {
 		}
 		
 		my %margin;
-		$margin{"absolute"} = "1";
 		foreach my $subsubnode ($subnode->findnodes("./*")) {#childern nodes
 			my $key = $subsubnode->nodeName();
 			if ($key eq "relative") {
 				$margin{"absolute"} = "0";
+			} elsif ($key eq "absolute") {
+				$margin{"absolute"} = "1";
 			} else {
 				$margin{$key} = $subsubnode->to_literal();
 			}
