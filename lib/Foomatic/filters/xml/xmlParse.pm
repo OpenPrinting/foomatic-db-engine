@@ -834,6 +834,9 @@ sub getOptionRelationships {
 			my $make = '*';
 			if(defined($constraint->{'printer'})) {
 				$printer = Foomatic::DB::translate_printer_id(getCleanId($constraint->{'printer'}));
+			} elsif(defined($constraint->{'model'})) {
+				#make/model pair instead of a printer id
+				$printer = $constraint->{'model'};
 			} 
 			if(defined($constraint->{'driver'})) {
 				$driver = $constraint->{'driver'};
@@ -851,7 +854,7 @@ sub getOptionRelationships {
 }
 
 sub getOptions{
-	my ($this, $relations, $make, $printerID, $driverID) = @_;
+	my ($this, $relations, $make, $model, $printerID, $driverID) = @_;
 	#Get a list of the supported options for this driver printer pair
 	#includes the sense and default value
 	
@@ -872,6 +875,12 @@ sub getOptions{
 	if(defined($relations->{$make}{'*'}{$driverID})) {
 		%supportedOptions = (%supportedOptions , %{$relations->{$make}{'*'}{$driverID}});
 	}
+	if(defined($relations->{$make}{$model}{'*'})) {
+		%supportedOptions = (%supportedOptions , %{$relations->{$make}{$model}{'*'}});
+	}
+	if(defined($relations->{$make}{$model}{$driverID})) {
+		%supportedOptions = (%supportedOptions , %{$relations->{$make}{$model}{$driverID}});
+	}
 	if(defined($relations->{$make}{$printerID}{'*'})) {
 		%supportedOptions = (%supportedOptions , %{$relations->{$make}{$printerID}{'*'}});
 	}
@@ -883,14 +892,13 @@ sub getOptions{
 }
 
 sub isValueSupported{
-	my ($this, $make, $printerID, $driverID, $value) = @_;
-	$printerID = 'printer/'.$printerID;
+	my ($this, $make, $model, $printerID, $driverID, $value) = @_;
 	#I'm borrowing the concept of specifity from css. Used to determine which
 	#constraint's sense is most specific to the driver printer pair. 
 	
 	#0 default sense, true
 	#2 driver default
-	#4 printer default
+	#4 printer default (printer id, or make and model)
 	#6 driver/printer pair explicitly
 	#7 driver/printer/make pair explicitly
 	my $specifity = 0;
@@ -902,7 +910,12 @@ sub isValueSupported{
 			
 			#Calculate how specific this sense is
 			if (defined($constraint->{'printer'})) {
-				if ($constraint->{'printer'} eq $printerID) {
+				if (Foomatic::DB::translate_printer_id(getCleanId($constraint->{'printer'})) eq $printerID) {
+					$localSpecifity += 4;
+				} else {$localSpecifity = -10;}
+			}
+			if (defined($constraint->{'model'})) {
+				if ($constraint->{'model'} eq $model) {
 					$localSpecifity += 4;
 				} else {$localSpecifity = -10;}
 			}
@@ -1073,8 +1086,9 @@ sub parseCombo {
 	my $printerName = $combo->{'id'};
 	my $driverName = $combo->{'driver'};
 	my $make = $combo->{'make'};
+	my $model = $combo->{'model'};
 	
-	my $driverPrinterOptions = $this->getOptions($relationships, $make, $printerName, $driverName);
+	my $driverPrinterOptions = $this->getOptions($relationships, $make, $model, $printerName, $driverName);
 	foreach my $option (keys %{$driverPrinterOptions}) {
 		#check that the relationship supports this pair
 		my ($sense, $defaultVal) = @{$driverPrinterOptions->{$option}};
@@ -1096,7 +1110,7 @@ sub parseCombo {
 			my $defaultFound = 0;
 			my @supportedValues;
 			foreach my $value (@{$option->{'vals'}}) {
-				if( $this->isValueSupported($make, $printerName, $driverName, $value)) {
+				if( $this->isValueSupported($make, $model, $printerName, $driverName, $value)) {
 					
 					#Driver/Printer default value for this option
 					if ($value->{'idx'} eq $defaultVal) {
