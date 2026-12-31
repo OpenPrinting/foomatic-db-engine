@@ -1176,13 +1176,13 @@ sub setup_cups {
 	getoldqueuedata($config, 1);
 
     # Here we set up the command line for the "lpadmin" command
-    my $lpadminline =
-	"$sysdeps->{'cups-admin'} -p \"$config->{'queue'}\" -E";
+    my @lpadmincmd =
+	($sysdeps->{'cups-admin'}, '-p', $config->{'queue'}, '-E');
 
     # Use manufacturer and model as description when no description is
     # provided
     if (defined($config->{'desc'})) {
-	$lpadminline .= " -D \"$config->{'desc'}\"";
+	push @lpadmincmd, '-D', $config->{'desc'};
     } else {
 	# Before we overwrite the description field with manufacturer
 	# and model, check if there is some old contents
@@ -1196,21 +1196,21 @@ sub setup_cups {
 	}
 	if (!$olddesc) {
 	    if (!$rawqueue) {
-		$lpadminline .= " -D \"$makemodel\"";
+		push @lpadmincmd, '-D', $makemodel;
 	    } else {
-		$lpadminline .= " -D \"Raw queue\"";
+		push @lpadmincmd, '-D', 'Raw queue';
 	    }
 	}
     }
 
     # Fill in the "location" field if something for it is provided.
     if (defined($config->{'loc'})) {
-	$lpadminline .= " -L \"$config->{'loc'}\"";
+	push @lpadmincmd, '-L', $config->{'loc'};
     }
 
     # PPD file argument for the printer
     if (!$rawqueue) {
-	$lpadminline .= " -P \'$ppdfile\'";
+	push @lpadmincmd, '-P', $ppdfile;
     }
 
     # All URIs ("-c" option) have the same syntax as URIs in CUPS
@@ -1314,7 +1314,7 @@ sub setup_cups {
     }
 
     if ($cupsuri) {
-	$lpadminline .= " -v \"$cupsuri\"";
+	push @lpadmincmd, '-v', $cupsuri;
     }
 
     # Directory setup, let the Foomatic PPD directory for CUPS be the same 
@@ -1334,7 +1334,7 @@ sub setup_cups {
 
     # Execute the lpadmin command to set up the new queue
 
-    if (system $lpadminline) {
+    if (system(@lpadmincmd)) {
 	# Remove the config files
 	unlink "$ppdfile"
 	    if (-f "$ppdfile");
@@ -1353,20 +1353,12 @@ sub default_cups {
     if ($< == 0) {
 	# (/etc/cups/printers.conf can only be manipulated by root)
 	# This line sets the default printer in /etc/cups/printers.conf
-	my $command = "$sysdeps->{'cups-admin'} -d " .
-	    "\"$config->{'queue'}\" > /dev/null";
- 
-	# Do it! (Ignore errors silently)
-	system $command;
+	system($sysdeps->{'cups-admin'}, '-d', $config->{'queue'});
     }
  
     # This line sets the default printer in /etc/cups/lpoptions
     # (required for setting a remote queue as default)
-    my $command = "$sysdeps->{'cups-lpoptions'} -d " .
-	"\"$config->{'queue'}\" > /dev/null";
- 
-    # Do it!
-    system $command and
+    system($sysdeps->{'cups-lpoptions'}, '-d', $config->{'queue'}) and
         die "Unable to set queue \"$config->{'queue'}\" as default!\n";
  
 }
@@ -1374,12 +1366,8 @@ sub default_cups {
 sub delete_cups {
     my ($config) = $_[0];
 
-    # This line deletes the old printer queue
-    my $queuedeleteline =
-	"$sysdeps->{'cups-admin'} -x \"$config->{'queue'}\"";
-
     # Do it!
-    system $queuedeleteline and
+    system($sysdeps->{'cups-admin'}, '-x', $config->{'queue'}) and
 	die "Unable to delete queue \"$config->{'queue'}\"!\n";
 
     return 1;
