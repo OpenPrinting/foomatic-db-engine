@@ -2873,7 +2873,7 @@ sub ppdfromvartoperl {
 	    # Store the value
 	    # Code string can have multiple lines, read all of them
 	    my $cmd = "";
-	    while ($line !~ m!\"!) {
+	    while (defined($line) && $line !~ m!\"!) {
 		$line =~ s/^\s*//;
 		$line =~ s/\s*$//;
 		$cmd .= " $line";
@@ -2894,7 +2894,7 @@ sub ppdfromvartoperl {
 	    # Store the value
 	    # Code string can have multiple lines, read all of them
 	    my $cmd = "";
-	    while ($line !~ m!\"!) {
+	    while (defined($line) && $line !~ m!\"!) {
 		$line =~ s/^\s*//;
 		$line =~ s/\s*$//;
 		$cmd .= " $line";
@@ -2914,7 +2914,7 @@ sub ppdfromvartoperl {
 	    # Store the value
 	    # Code string can have multiple lines, read all of them
 	    my $cmd = "";
-	    while ($line !~ m!\"!) {
+	    while (defined($line) && $line !~ m!\"!) {
 		$line =~ s/^\s*//;
 		$line =~ s/\s*$//;
 		$cmd .= " $line";
@@ -2939,7 +2939,7 @@ sub ppdfromvartoperl {
 	    # Store the value
 	    # Code string can have multiple lines, read all of them
 	    my $cmd = "";
-	    while ($line !~ m!\"!) {
+	    while (defined($line) && $line !~ m!\"!) {
 		$line =~ s/^\s*//;
 		$line =~ s/\s*$//;
 		$cmd .= " $line";
@@ -2976,7 +2976,7 @@ sub ppdfromvartoperl {
 	    # Store the value
 	    # Code string can have multiple lines, read all of them
 	    my $cmd = "";
-	    while ($line !~ m!\"!) {
+	    while (defined($line) && $line !~ m!\"!) {
 		$line =~ s/^\s*//;
 		$line =~ s/\s*$//;
 		$cmd .= $line;
@@ -3011,7 +3011,7 @@ sub ppdfromvartoperl {
 	    # Store the value
 	    # Code string can have multiple lines, read all of them
 	    my $cmd = "";
-	    while ($line !~ m!\"!) {
+	    while (defined($line) && $line !~ m!\"!) {
 		$line =~ s/^\s*//;
 		$line =~ s/\s*$//;
 		$cmd .= " $line";
@@ -3034,7 +3034,7 @@ sub ppdfromvartoperl {
 	    # Store the value
 	    # Code string can have multiple lines, read all of them
 	    my $cmd = "";
-	    while ($line !~ m!\"!) {
+	    while (defined($line) && $line !~ m!\"!) {
 		$line =~ s/^\s*//;
 		$line =~ s/\s*$//;
 		$cmd .= " $line";
@@ -3062,7 +3062,7 @@ sub ppdfromvartoperl {
 	    # Store the value
 	    # Code string can have multiple lines, read all of them
 	    my $cmd = "";
-	    while ($line !~ m!\"!) {
+	    while (defined($line) && $line !~ m!\"!) {
 		if ($line =~ m!&&$!) {
 		    # line continues in next line
 		    $cmd .= substr($line, 0, -2);
@@ -3084,7 +3084,7 @@ sub ppdfromvartoperl {
 	    # Store the value
 	    # Code string can have multiple lines, read all of them
 	    my $cmd = "";
-	    while ($line !~ m!\"!) {
+	    while (defined($line) && $line !~ m!\"!) {
 		if ($line =~ m!&&$!) {
 		    # line continues in next line
 		    $cmd .= substr($line, 0, -2);
@@ -3106,7 +3106,7 @@ sub ppdfromvartoperl {
 	    # Store the value
 	    # Code string can have multiple lines, read all of them
 	    my $cmd = "";
-	    while ($line !~ m!\"!) {
+	    while (defined($line) && $line !~ m!\"!) {
 		if ($line =~ m!&&$!) {
 		    # line continues in next line
 		    $cmd .= substr($line, 0, -2);
@@ -3151,7 +3151,7 @@ sub ppdfromvartoperl {
 	    # Store the value
 	    # Code string can have multiple lines, read all of them
 	    my $code = "";
-	    while ($line !~ m!\"!) {
+	    while (defined($line) && $line !~ m!\"!) {
 		if ($line =~ m!&&$!) {
 		    # line continues in next line
 		    $code .= substr($line, 0, -2);
@@ -3281,7 +3281,7 @@ sub ppdfromvartoperl {
 	    # Store the value
 	    # Code string can have multiple lines, read all of them
 	    my $proto = "";
-	    while ($line !~ m!\"!) {
+	    while (defined($line) && $line !~ m!\"!) {
 		if ($line =~ m!&&$!) {
 		    # line continues in next line
 		    $proto .= substr($line, 0, -2);
@@ -3325,7 +3325,7 @@ sub ppdfromvartoperl {
 	    # Store the value
 	    # Code string can have multiple lines, read all of them
 	    my $code = "";
-	    while ($line !~ m!\"!) {
+	    while (defined($line) && $line !~ m!\"!) {
 		if ($line =~ m!&&$!) {
 		    # line continues in next line
 		    $code .= substr($line, 0, -2);
@@ -3352,7 +3352,7 @@ sub ppdfromvartoperl {
 	    # Store the value
 	    # Code string can have multiple lines, read all of them
 	    my $code = "";
-	    while ($line !~ m!\"!) {
+	    while (defined($line) && $line !~ m!\"!) {
 		if ($line =~ m!&&$!) {
 		    # line continues in next line
 		    $code .= substr($line, 0, -2);
@@ -3451,7 +3451,7 @@ sub ppdfromvartoperl {
 	    # Store the value
 	    # Code string can have multiple lines, read all of them
 	    my $code = "";
-	    while ($line !~ m!\"!) {
+	    while (defined($line) && $line !~ m!\"!) {
 		if ($line =~ m!&&$!) {
 		    # line continues in next line
 		    $code .= substr($line, 0, -2);
@@ -3507,7 +3507,7 @@ sub ppdfromvartoperl {
 	    # Store the value
 	    # Code string can have multiple lines, read all of them
 	    my $code = "";
-	    while ($line !~ m!\"!) {
+	    while (defined($line) && $line !~ m!\"!) {
 		if ($line =~ m!&&$!) {
 		    # line continues in next line
 		    $code .= substr($line, 0, -2);
@@ -3537,7 +3537,7 @@ sub ppdfromvartoperl {
 	    # Store the value
 	    # Code string can have multiple lines, read all of them
 	    my $code = "";
-	    while ($line !~ m!\"!) {
+	    while (defined($line) && $line !~ m!\"!) {
 		if ($line =~ m!&&$!) {
 		    # line continues in next line
 		    $code .= substr($line, 0, -2);
@@ -3784,7 +3784,7 @@ sub ppdgetdefaults {
 	    # Store the value
 	    # Code string can have multiple lines, read all of them
 	    my $cmd = "";
-	    while ($line !~ m!\"!) {
+	    while (defined($line) && $line !~ m!\"!) {
 		if ($line =~ m!&&$!) {
 		    # line continues in next line
 		    $cmd .= substr($line, 0, -2);
@@ -3844,15 +3844,16 @@ sub ppdvarsetdefaults {
 	    # "*FoomaticRIPPostPipe: <code>"
 	    # Code string can have multiple lines, read all of them
 	    $line = $1;
-	    while ($line !~ m!\"!) {
+	    while (defined($line) && $line !~ m!\"!) {
 		# Read next line
 		$i++;
+		last if $i > $#ppdlinesin;
 		$line = $ppdlinesin[$i];
 	    }
 	    # We also have to remove the "*End" line
 	    $i++;
-	    $line = $ppdlinesin[$i];
-	    if ($line !~ /^\*End/) {
+	    $line = ($i <= $#ppdlinesin) ? $ppdlinesin[$i] : undef;
+	    if (defined($line) && $line !~ /^\*End/) {
 		push(@ppdlines, $line);
 	    }
 	} else {
